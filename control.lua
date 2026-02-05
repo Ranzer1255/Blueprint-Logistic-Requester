@@ -61,7 +61,7 @@ local function process_blueprint(player)
     
     -- Check if player is holding a blueprint
     if not blueprint then
-        player.print("Hold a blueprint or book in your hand first!")
+        player.print({"message.hold-bp"})
         return
     end
 
@@ -105,13 +105,13 @@ local function process_blueprint(player)
     -- 2. Create the Logistic Section
     local character = player.character
     if not character then 
-        player.print("No character found. Are you in Remote View?")
+        player.print({"message.no-character"})
         return 
     end
 
     local point = character.get_requester_point()
     if not point then
-        player.print("No requester point found. Make sure Logistics is researched and Personal Logistics is enabled in your character GUI!")
+        player.print("message.no-logistics")
         return
     end
     if point then
@@ -143,9 +143,9 @@ local function process_blueprint(player)
         -- Bulk apply the filters to the section
         section.filters = filters
         if should_be_active then
-            player.print("Request group '" .. section_name .. "' created and Activated.")
+            player.print("message.request-created", section_name)
         else
-            player.print("Request group '" .. section_name .. "' created. (Section OFF by Default)")
+            player.print("message.request-off", section_name)
         end
     end
 end
